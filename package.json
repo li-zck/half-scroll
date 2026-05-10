@@ -1,0 +1,65 @@
+{
+	"name": "half-scroll",
+	"displayName": "Half Scroll",
+	"publisher": "local",
+	"description": "Scroll the editor halfway. That's all.",
+	"version": "0.0.1",
+	"license": "MIT",
+	"engines": {
+		"vscode": "^1.105.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [
+		"onCommand:half-scroll.halfScrollDown",
+		"onCommand:half-scroll.halfScrollUp"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "half-scroll.halfScrollDown",
+				"title": "Half scroll down"
+			},
+			{
+				"command": "half-scroll.halfScrollUp",
+				"title": "Half scroll up"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "half-scroll.halfScrollDown",
+				"key": "ctrl+d",
+				"when": "editorTextFocus && !editorReadonly"
+			},
+			{
+				"command": "half-scroll.halfScrollUp",
+				"key": "ctrl+u",
+				"when": "editorTextFocus && !editorReadonly"
+			}
+		]
+	},
+	"scripts": {
+		"vscode:prepublish": "pnpm run compile",
+		"vsix": "pnpm run compile && vsce package --allow-missing-repository",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"pretest": "pnpm run compile && pnpm run lint",
+		"lint": "eslint src",
+		"test": "vscode-test"
+	},
+	"devDependencies": {
+		"@vscode/vsce": "^3.3.2",
+		"@types/vscode": "^1.105.0",
+		"@types/mocha": "^10.0.10",
+		"@types/node": "22.x",
+		"typescript-eslint": "^8.56.1",
+		"eslint": "^9.39.3",
+		"typescript": "^5.9.3",
+		"@vscode/test-cli": "^0.0.12",
+		"@vscode/test-electron": "^2.5.2",
+		"@biomejs/biome": "^2.4.14"
+	},
+	"packageManager": "pnpm@11.0.9+sha512.34ce82e6780233cf9cad8685029a8f81d2e06196c5a9bad98879f7424940c6817c4e4524fb7d38b8553ceed48b9758b8ebaf1abd3600c232c4c8cf7366086f38"
+}

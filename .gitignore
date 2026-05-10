@@ -1,0 +1,13 @@
+out
+dist
+node_modules
+.vscode-test/
+*.vsix
+
+.pnpm-store/
+
+half-scroll-*.vsix
+
+.vscode-test.mjs
+
+.cursor/
